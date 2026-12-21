@@ -46,6 +46,14 @@ function initContactForm() {
   const phoneInput = document.getElementById("phone");
   const clearBtn = document.getElementById("clearBtn");
 
+  // Complementary task 2: phone number – digits only + auto format.
+  // Added FIRST, so the number is formatted before it is validated
+  // (listeners run in the order they were added).
+  phoneInput.addEventListener("beforeinput", blockNonDigits);
+  phoneInput.addEventListener("input", function () {
+    phoneInput.value = formatPhone(phoneInput.value);
+  });
+
   FORM_FIELDS.forEach(function (field) {
     const input = document.getElementById(field.id);
 
@@ -62,12 +70,6 @@ function initContactForm() {
       checkField(input);
       updateSubmitButton();
     });
-  });
-
-  // Complementary task 2: phone number – digits only + auto format
-  phoneInput.addEventListener("beforeinput", blockNonDigits);
-  phoneInput.addEventListener("input", function () {
-    phoneInput.value = formatPhone(phoneInput.value);
   });
 
   // Mandatory task 4: handle the submit button
@@ -297,4 +299,317 @@ function clearForm() {
 --------------------------------------------------------------*/
 if (contactForm) {
   initContactForm();
+}
+
+
+/*##############################################################
+  LABORATORY WORK 12 – INTERACTIVE SKILL PROGRESS MODULE
+  (progress.html)
+##############################################################*/
+
+/*--------------------------------------------------------------
+  Task 1a–c: the skills, as an ARRAY of OBJECTS
+  Same 7 skills, statuses and XP as in Laboratory Work 10.
+  Total of all XP = 375 (at least 300 is required).
+--------------------------------------------------------------*/
+const INITIAL_SKILLS = [
+  { id: 1, name: "Deep Learning",           status: "Planned",     xp: 80, icon: "bi-diagram-3" },
+  { id: 2, name: "SQL Databases",           status: "Planned",     xp: 45, icon: "bi-database" },
+  { id: 3, name: "Machine Learning Basics", status: "In Progress", xp: 70, icon: "bi-cpu" },
+  { id: 4, name: "JavaScript",              status: "In Progress", xp: 50, icon: "bi-braces" },
+  { id: 5, name: "Git & GitHub",            status: "In Progress", xp: 30, icon: "bi-git" },
+  { id: 6, name: "Python Fundamentals",     status: "Completed",   xp: 60, icon: "bi-terminal" },
+  { id: 7, name: "HTML & CSS",              status: "Completed",   xp: 40, icon: "bi-code-slash" }
+];
+
+/* Task 1b: the 3 statuses and the board column (id) for each one */
+const STATUSES = ["Planned", "In Progress", "Completed"];
+const STATUS_COLUMN = {
+  "Planned": "pm-col-planned",
+  "In Progress": "pm-col-progress",
+  "Completed": "pm-col-completed"
+};
+const STATUS_COUNTER = {
+  "Planned": "pm-count-planned",
+  "In Progress": "pm-count-progress",
+  "Completed": "pm-count-completed"
+};
+const STATUS_BADGE = {
+  "Planned": "pm-badge-planned",
+  "In Progress": "pm-badge-progress",
+  "Completed": "pm-badge-completed"
+};
+
+/* Task 3b: level and rank table (minXP = first XP value of the level) */
+const LEVELS = [
+  { level: 1, minXP: 0,   rank: "Beginner" },
+  { level: 2, minXP: 50,  rank: "Trainee" },
+  { level: 3, minXP: 150, rank: "Specialist" },
+  { level: 4, minXP: 300, rank: "Professional" }
+];
+
+/* Complementary task: name of the Local Storage entry */
+const STORAGE_KEY = "cvSkillStatuses";
+
+// The current skills (a copy, so INITIAL_SKILLS is never changed)
+let skills = [];
+
+/*--------------------------------------------------------------
+  START OF THE MODULE
+--------------------------------------------------------------*/
+function initSkillModule() {
+  skills = loadSkills();          // from Local Storage or the initial data
+  renderSkillCards();             // draw the cards (task 1d)
+  updateProgress();               // calculate XP, level, rank, bar, stats
+
+  document.getElementById("pm-reset").addEventListener("click", resetSkills);
+}
+
+/*--------------------------------------------------------------
+  FUNCTION 1 – renderSkillCards()
+  Task 1d–e: create one card per skill and put it in the column
+  that matches its status.
+--------------------------------------------------------------*/
+function renderSkillCards() {
+  // empty all 3 columns first
+  STATUSES.forEach(function (status) {
+    document.getElementById(STATUS_COLUMN[status]).innerHTML = "";
+  });
+
+  skills.forEach(function (skill) {
+    const card = createSkillCard(skill);
+    document.getElementById(STATUS_COLUMN[skill.status]).appendChild(card);
+  });
+}
+
+/* Build the HTML elements of one card */
+function createSkillCard(skill) {
+  const card = document.createElement("article");
+  card.className = "pm-card";
+  card.dataset.id = skill.id;
+
+  // icon
+  const icon = document.createElement("i");
+  icon.className = "bi " + skill.icon;
+  card.appendChild(icon);
+
+  // name + status badge
+  const text = document.createElement("div");
+  text.className = "pm-card-text";
+
+  const name = document.createElement("h5");
+  name.className = "pm-card-name";
+  name.textContent = skill.name;
+
+  const badge = document.createElement("span");
+  badge.className = "pm-badge " + STATUS_BADGE[skill.status];
+  badge.textContent = skill.status;
+
+  text.appendChild(name);
+  text.appendChild(badge);
+  card.appendChild(text);
+
+  // XP value
+  const xp = document.createElement("span");
+  xp.className = "pm-xp";
+  xp.textContent = skill.xp + " XP";
+  card.appendChild(xp);
+
+  // Task 2a: drop-down menu to change the status
+  const select = document.createElement("select");
+  select.className = "pm-status-select";
+  select.setAttribute("aria-label", "Change status of " + skill.name);
+
+  STATUSES.forEach(function (status) {
+    const option = document.createElement("option");
+    option.value = status;
+    option.textContent = status;
+    option.selected = (status === skill.status);
+    select.appendChild(option);
+  });
+
+  select.addEventListener("change", function () {
+    changeSkillStatus(skill.id, select.value);
+  });
+
+  card.appendChild(select);
+  return card;
+}
+
+/*--------------------------------------------------------------
+  FUNCTION 2 – changeSkillStatus()
+  Task 2b + 7: change the status in the array, then redraw the
+  cards and recalculate everything (no page reload).
+--------------------------------------------------------------*/
+function changeSkillStatus(id, newStatus) {
+  const skill = skills.find(function (s) { return s.id === id; });
+  if (!skill || !STATUSES.includes(newStatus)) {
+    return;
+  }
+
+  skill.status = newStatus;
+  saveSkills();          // complementary task: remember the change
+  renderSkillCards();    // the card moves to the new column
+  updateProgress();      // XP, level, rank, bar and statistics
+}
+
+/*--------------------------------------------------------------
+  FUNCTION 3 – calculateTotalXP()
+  Task 2c–d + 3a: only Completed skills are counted, so moving a
+  skill out of Completed removes its XP automatically.
+--------------------------------------------------------------*/
+function calculateTotalXP() {
+  return skills
+    .filter(function (s) { return s.status === "Completed"; })
+    .reduce(function (sum, s) { return sum + s.xp; }, 0);
+}
+
+/*--------------------------------------------------------------
+  FUNCTION 4 – getLevelInfo(xp)
+  Task 3b: find the level and rank for an XP value.
+  We go through the table and keep the last level whose minXP
+  is not bigger than the XP.
+--------------------------------------------------------------*/
+function getLevelInfo(xp) {
+  let current = LEVELS[0];
+  LEVELS.forEach(function (lvl) {
+    if (xp >= lvl.minXP) {
+      current = lvl;
+    }
+  });
+  return current;
+}
+
+/*--------------------------------------------------------------
+  FUNCTION 5 – calculateLevelProgress(xp, levelInfo)
+  Task 4a/c: percent from the start of the current level to the
+  start of the next level. Level 4 = 100% (maximum).
+  Example: 100 XP -> Level 2 (50..150) -> (100-50)/(150-50) = 50%
+--------------------------------------------------------------*/
+function calculateLevelProgress(xp, levelInfo) {
+  const next = LEVELS.find(function (lvl) { return lvl.level === levelInfo.level + 1; });
+
+  if (!next) {
+    return { percent: 100, nextXP: null };   // highest level reached
+  }
+
+  const percent = ((xp - levelInfo.minXP) / (next.minXP - levelInfo.minXP)) * 100;
+  return { percent: Math.round(percent), nextXP: next.minXP };
+}
+
+/*--------------------------------------------------------------
+  FUNCTION 6 – updateProgress()
+  Tasks 3c-d, 4b, 5: write all the new numbers into the page.
+--------------------------------------------------------------*/
+function updateProgress() {
+  const totalXP = calculateTotalXP();
+  const levelInfo = getLevelInfo(totalXP);
+  const progress = calculateLevelProgress(totalXP, levelInfo);
+
+  // Task 3: total XP, level, rank
+  document.getElementById("pm-total-xp").textContent = totalXP + " XP";
+  document.getElementById("pm-level").textContent = "Level " + levelInfo.level;
+  document.getElementById("pm-rank").textContent = levelInfo.rank;
+
+  // Task 4: progress bar
+  const fill = document.getElementById("pm-progress-fill");
+  fill.style.width = progress.percent + "%";
+  fill.parentElement.setAttribute("aria-valuenow", progress.percent);
+
+  document.getElementById("pm-progress-text").textContent =
+    progress.nextXP === null
+      ? "100% – maximum level reached (" + totalXP + " XP)"
+      : progress.percent + "% (" + totalXP + " / " + progress.nextXP + " XP)";
+
+  // highlight the current level box in the level table
+  document.querySelectorAll("#pm-levels li").forEach(function (li) {
+    li.classList.toggle("pm-level-current", Number(li.dataset.level) === levelInfo.level);
+  });
+
+  updateStatistics();
+}
+
+/*--------------------------------------------------------------
+  FUNCTION 7 – updateStatistics()
+  Task 5: total skills, completed skills, completion percentage,
+  and the number of skills shown in each column header.
+--------------------------------------------------------------*/
+function updateStatistics() {
+  const total = skills.length;
+  const completed = skills.filter(function (s) { return s.status === "Completed"; }).length;
+  const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+  document.getElementById("pm-stat-total").textContent = total;
+  document.getElementById("pm-stat-completed").textContent = completed;
+  document.getElementById("pm-stat-percent").textContent = percent + "%";
+
+  STATUSES.forEach(function (status) {
+    const count = skills.filter(function (s) { return s.status === status; }).length;
+    document.getElementById(STATUS_COUNTER[status]).textContent =
+      count + (count === 1 ? " skill" : " skills");
+  });
+
+  // total XP of all skills (375)
+  const possible = skills.reduce(function (sum, s) { return sum + s.xp; }, 0);
+  document.getElementById("pm-xp-possible").textContent = possible;
+}
+
+/*--------------------------------------------------------------
+  COMPLEMENTARY TASK – LOCAL STORAGE
+--------------------------------------------------------------*/
+
+/* a. Save only the status of each skill: { "1": "Planned", ... } */
+function saveSkills() {
+  const statuses = {};
+  skills.forEach(function (s) {
+    statuses[s.id] = s.status;
+  });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
+  } catch (error) {
+    // storage can be blocked (e.g. private mode) – the module still works
+    console.warn("Could not save progress:", error);
+  }
+}
+
+/* b + c. Load saved statuses, or use the initial data if nothing
+   (or something invalid) is saved */
+function loadSkills() {
+  // copy every object so INITIAL_SKILLS stays unchanged
+  const result = INITIAL_SKILLS.map(function (s) { return Object.assign({}, s); });
+
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+  } catch (error) {
+    saved = null;                 // broken data -> ignore it
+  }
+
+  if (saved && typeof saved === "object") {
+    result.forEach(function (s) {
+      if (STATUSES.includes(saved[s.id])) {
+        s.status = saved[s.id];   // use the saved status
+      }
+    });
+  }
+  return result;
+}
+
+/* Reset button: delete the saved data and go back to the initial state */
+function resetSkills() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    // nothing to remove
+  }
+  skills = loadSkills();
+  renderSkillCards();
+  updateProgress();
+}
+
+/*--------------------------------------------------------------
+  START: run the module only on progress.html
+--------------------------------------------------------------*/
+if (document.getElementById("pm-board")) {
+  initSkillModule();
 }

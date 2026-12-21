@@ -137,11 +137,11 @@
             <div class="pm-progress-fill" id="pm-progress-fill" style="width: 50%;"></div>
           </div>
           <!-- Level and rank system (from the Lab 10 table) -->
-          <ul class="pm-levels">
-            <li><strong>Level 1</strong> Beginner <span>0–49 XP</span></li>
-            <li class="pm-level-current"><strong>Level 2</strong> Trainee <span>50–149 XP</span></li>
-            <li><strong>Level 3</strong> Specialist <span>150–299 XP</span></li>
-            <li><strong>Level 4</strong> Professional <span>300+ XP</span></li>
+          <ul class="pm-levels" id="pm-levels">
+            <li data-level="1"><strong>Level 1</strong> Beginner <span>0–49 XP</span></li>
+            <li data-level="2" class="pm-level-current"><strong>Level 2</strong> Trainee <span>50–149 XP</span></li>
+            <li data-level="3"><strong>Level 3</strong> Specialist <span>150–299 XP</span></li>
+            <li data-level="4"><strong>Level 4</strong> Professional <span>300+ XP</span></li>
           </ul>
         </div><!-- End XP progress bar -->
 
@@ -174,34 +174,21 @@
         <!-- Task 2: Skill Kanban board -->
         <div class="pm-board-heading">
           <h3>Skill Kanban Board</h3>
-          <p>My skills divided by progress status. Each skill is worth 20–80 XP (375 XP in total).</p>
+          <p>Change a skill's status with the menu on its card – the card moves and all numbers update automatically. Each skill is worth 20–80 XP (<span id="pm-xp-possible">375</span> XP in total).</p>
+          <!-- Lab 12 complementary: removes the saved progress from Local Storage -->
+          <button type="button" id="pm-reset" class="btn pm-reset-btn"><i class="bi bi-arrow-counterclockwise"></i> Reset to initial progress</button>
         </div>
 
-        <div class="pm-board">
+        <div class="pm-board" id="pm-board">
 
           <!-- Category 1: Planned -->
           <div class="pm-column pm-column-planned">
             <div class="pm-column-header">
               <h4><i class="bi bi-calendar3"></i> Planned</h4>
-              <span class="pm-count">2 skills</span>
+              <span class="pm-count" id="pm-count-planned">2 skills</span>
             </div>
             <div class="pm-column-body" id="pm-col-planned">
-              <article class="pm-card">
-                <i class="bi bi-diagram-3"></i>
-                <div class="pm-card-text">
-                  <h5 class="pm-card-name">Deep Learning</h5>
-                  <span class="pm-badge pm-badge-planned">Planned</span>
-                </div>
-                <span class="pm-xp">80 XP</span>
-              </article>
-              <article class="pm-card">
-                <i class="bi bi-database"></i>
-                <div class="pm-card-text">
-                  <h5 class="pm-card-name">SQL Databases</h5>
-                  <span class="pm-badge pm-badge-planned">Planned</span>
-                </div>
-                <span class="pm-xp">45 XP</span>
-              </article>
+              <!-- cards are created by renderSkillCards() in custom.js -->
             </div>
           </div>
 
@@ -209,33 +196,10 @@
           <div class="pm-column pm-column-progress">
             <div class="pm-column-header">
               <h4><i class="bi bi-arrow-repeat"></i> In Progress</h4>
-              <span class="pm-count">3 skills</span>
+              <span class="pm-count" id="pm-count-progress">3 skills</span>
             </div>
             <div class="pm-column-body" id="pm-col-progress">
-              <article class="pm-card">
-                <i class="bi bi-cpu"></i>
-                <div class="pm-card-text">
-                  <h5 class="pm-card-name">Machine Learning Basics</h5>
-                  <span class="pm-badge pm-badge-progress">In Progress</span>
-                </div>
-                <span class="pm-xp">70 XP</span>
-              </article>
-              <article class="pm-card">
-                <i class="bi bi-braces"></i>
-                <div class="pm-card-text">
-                  <h5 class="pm-card-name">JavaScript</h5>
-                  <span class="pm-badge pm-badge-progress">In Progress</span>
-                </div>
-                <span class="pm-xp">50 XP</span>
-              </article>
-              <article class="pm-card">
-                <i class="bi bi-git"></i>
-                <div class="pm-card-text">
-                  <h5 class="pm-card-name">Git &amp; GitHub</h5>
-                  <span class="pm-badge pm-badge-progress">In Progress</span>
-                </div>
-                <span class="pm-xp">30 XP</span>
-              </article>
+              <!-- cards are created by renderSkillCards() in custom.js -->
             </div>
           </div>
 
@@ -243,25 +207,10 @@
           <div class="pm-column pm-column-completed">
             <div class="pm-column-header">
               <h4><i class="bi bi-check-circle"></i> Completed</h4>
-              <span class="pm-count">2 skills</span>
+              <span class="pm-count" id="pm-count-completed">2 skills</span>
             </div>
             <div class="pm-column-body" id="pm-col-completed">
-              <article class="pm-card">
-                <i class="bi bi-terminal"></i>
-                <div class="pm-card-text">
-                  <h5 class="pm-card-name">Python Fundamentals</h5>
-                  <span class="pm-badge pm-badge-completed">Completed</span>
-                </div>
-                <span class="pm-xp">60 XP</span>
-              </article>
-              <article class="pm-card">
-                <i class="bi bi-code-slash"></i>
-                <div class="pm-card-text">
-                  <h5 class="pm-card-name">HTML &amp; CSS</h5>
-                  <span class="pm-badge pm-badge-completed">Completed</span>
-                </div>
-                <span class="pm-xp">40 XP</span>
-              </article>
+              <!-- cards are created by renderSkillCards() in custom.js -->
             </div>
           </div>
 
