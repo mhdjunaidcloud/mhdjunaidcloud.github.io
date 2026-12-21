@@ -126,9 +126,87 @@
           <div class="col-lg-7">
             <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
               <h3>Connect With Me</h3>
-              <p>For academic collaboration, programming discussions, or professional connections, visit my GitHub profile.</p>
+              <p>Fill in the form and rate my CV website. All fields are required. The data is processed only in your browser and is not sent anywhere.</p>
 
-              <p>Visit <a href="https://github.com/mhdjunaidcloud" target="_blank" rel="noopener">GitHub</a> to explore my projects and code.</p>
+              <!-- Lab 11: contact form (logic is in assets/js/custom.js) -->
+              <!-- novalidate = turn off the browser's own pop-up checks, JavaScript validates instead -->
+              <form id="cv-contact-form" class="cv-form" novalidate>
+                <div class="row gy-3">
+
+                  <div class="col-md-6">
+                    <label for="firstName" class="form-label">First name</label>
+                    <input type="text" id="firstName" name="firstName" class="form-control" placeholder="e.g. John" autocomplete="given-name" required aria-describedby="firstName-error">
+                    <div class="error-message" id="firstName-error"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="lastName" class="form-label">Last name</label>
+                    <input type="text" id="lastName" name="lastName" class="form-control" placeholder="e.g. Smith" autocomplete="family-name" required aria-describedby="lastName-error">
+                    <div class="error-message" id="lastName-error"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="email" class="form-label">Email address</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="e.g. john.smith@mail.com" autocomplete="email" required aria-describedby="email-error">
+                    <div class="error-message" id="email-error"></div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+370 6xx xxxxx" inputmode="numeric" maxlength="14" autocomplete="tel" required aria-describedby="phone-error">
+                    <div class="error-message" id="phone-error"></div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="address" class="form-label">Address</label>
+                    <input type="text" id="address" name="address" class="form-control" placeholder="e.g. Saulėtekio al. 11, Vilnius" autocomplete="street-address" required aria-describedby="address-error">
+                    <div class="error-message" id="address-error"></div>
+                  </div>
+
+                  <!-- 3 rating questions, scale 1-10 -->
+                  <div class="col-12">
+                    <fieldset class="rating-group">
+                      <legend>Rate my CV website (1 = lowest, 10 = highest)</legend>
+
+                      <div class="rating-row">
+                        <label for="rating1">1. How do you like the design of the website?</label>
+                        <input type="number" id="rating1" name="rating1" class="form-control rating-input" min="1" max="10" step="1" placeholder="1-10" required aria-describedby="rating1-error">
+                        <div class="error-message" id="rating1-error"></div>
+                      </div>
+
+                      <div class="rating-row">
+                        <label for="rating2">2. How easy was it to find information?</label>
+                        <input type="number" id="rating2" name="rating2" class="form-control rating-input" min="1" max="10" step="1" placeholder="1-10" required aria-describedby="rating2-error">
+                        <div class="error-message" id="rating2-error"></div>
+                      </div>
+
+                      <div class="rating-row">
+                        <label for="rating3">3. How well does the CV present my skills?</label>
+                        <input type="number" id="rating3" name="rating3" class="form-control rating-input" min="1" max="10" step="1" placeholder="1-10" required aria-describedby="rating3-error">
+                        <div class="error-message" id="rating3-error"></div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <div class="col-12 form-buttons">
+                    <!-- disabled until every field is filled in correctly -->
+                    <button type="submit" id="submitBtn" class="btn btn-submit" disabled>
+                      Submit <i class="bi bi-send"></i>
+                    </button>
+                    <button type="button" id="clearBtn" class="btn btn-clear">
+                      Clear <i class="bi bi-x-circle"></i>
+                    </button>
+                  </div>
+
+                </div>
+              </form>
+
+              <!-- Submitted data and average rating are shown here by JavaScript -->
+              <div id="form-results" class="form-results" hidden aria-live="polite">
+                <h4>Submitted data</h4>
+                <div id="results-list" class="results-list"></div>
+                <p id="results-average" class="results-average"></p>
+              </div>
 
             </div>
           </div>
@@ -185,6 +263,9 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+
+  <!-- Lab 11-12: Custom JS File -->
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

@@ -980,3 +980,169 @@ p {
     animation: none;
   }
 }
+
+
+/*##############################################################
+  LABORATORY WORK 11 – Contact form (contact.html)
+  Uses the template's .form-control look and the Lab 9 colours
+##############################################################*/
+
+.contact .contact-form .form-label,
+.cv-form .rating-row label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.contact .contact-form .form-control {
+  background-color: #0b171d;
+  border: 1px solid rgba(211, 224, 230, 0.25);
+}
+
+.contact .contact-form .form-control:focus {
+  border-color: var(--cv-cyan);
+  box-shadow: 0 0 0 3px rgba(60, 199, 224, 0.2);
+}
+
+/* Error state: red outline (class added by custom.js) */
+.contact .contact-form .form-control.is-invalid {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+  background-image: none;          /* hide Bootstrap's icon */
+}
+
+/* Correct value: green outline */
+.contact .contact-form .form-control.is-valid {
+  border-color: var(--pm-completed);
+  background-image: none;
+}
+
+/* Error message under the field */
+.cv-form .error-message {
+  min-height: 1.2em;               /* keeps the layout from jumping */
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #ff8a8a;
+}
+
+/* Rating questions box */
+.cv-form .rating-group {
+  padding: 18px 20px 6px;
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+  background: rgba(60, 199, 224, 0.05);
+}
+
+.cv-form .rating-group legend {
+  float: none;
+  width: auto;
+  padding: 0 8px;
+  font-family: var(--cv-heading-font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cv-amber);
+}
+
+/* question text on the left, number box on the right (Grid) */
+.cv-form .rating-row {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  align-items: center;
+  column-gap: 16px;
+  margin-bottom: 6px;
+}
+
+.cv-form .rating-row .error-message {
+  grid-column: 1 / -1;             /* message uses the full width */
+}
+
+.cv-form .rating-input {
+  text-align: center;
+}
+
+/* Buttons */
+.cv-form .form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.contact .contact-form .btn {
+  font-family: var(--cv-heading-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 10px;
+  padding: 12px 26px;
+  border: 2px solid var(--cv-cyan);
+}
+
+.contact .contact-form .btn-submit {
+  color: var(--cv-ink);
+  background: var(--cv-cyan);
+}
+
+.contact .contact-form .btn-submit:hover {
+  background: var(--cv-amber);
+  border-color: var(--cv-amber);
+}
+
+.contact .contact-form .btn-submit:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* disabled = grey, not clickable */
+.contact .contact-form .btn-submit:disabled {
+  color: #7d8f98;
+  background: #1c2a31;
+  border-color: #33444d;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.contact .contact-form .btn-clear {
+  color: var(--cv-cyan);
+  background: transparent;
+}
+
+.contact .contact-form .btn-clear:hover {
+  color: var(--cv-ink);
+  background: #ff8a8a;
+  border-color: #ff8a8a;
+}
+
+/* Results shown under the form */
+.form-results {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--pm-completed);
+  background: rgba(74, 222, 128, 0.07);
+}
+
+.form-results h4 {
+  margin-bottom: 12px;
+  color: var(--pm-completed);
+}
+
+.form-results .results-list p {
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;          /* long emails do not overflow */
+}
+
+.contact .contact-form .form-results .results-average {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(211, 224, 230, 0.25);
+  font-family: var(--cv-heading-font);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cv-amber);
+}
+
+@media (max-width: 576px) {
+  .cv-form .rating-row {
+    grid-template-columns: 1fr;     /* number box under the question */
+  }
+}
