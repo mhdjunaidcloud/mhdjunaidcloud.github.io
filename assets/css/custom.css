@@ -514,3 +514,469 @@ p {
     padding: 26px 20px;
   }
 }
+
+
+/*##############################################################
+  LABORATORY WORK 10 – Programming Graphic Objects
+  (all new rules start with "pm-" = progress module)
+##############################################################*/
+
+/* Status colours used by the board, badges and cards */
+:root {
+  --pm-planned: #a78bfa;     /* violet */
+  --pm-progress: #3cc7e0;    /* cyan   */
+  --pm-completed: #4ade80;   /* green  */
+}
+
+.progress-module.section {
+  padding: 90px 0 80px;
+}
+
+/* Shared look of every module panel */
+.pm-summary,
+.pm-progress-card,
+.pm-stats {
+  background: var(--cv-card);
+  border: 1px solid var(--cv-border);
+  border-radius: 18px;
+  box-shadow: var(--cv-shadow);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+/* Labels and values reused in several panels */
+.pm-info-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #9fb4bf;
+}
+
+.pm-info-value,
+.pm-stat-value {
+  display: block;
+  font-family: var(--cv-heading-font);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+/*--------------------------------------------------------------
+  Task 3 – XP, level and rank area (CSS Grid)
+--------------------------------------------------------------*/
+.pm-summary {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);   /* profile + 3 boxes */
+  gap: 18px;
+  align-items: stretch;
+}
+
+.pm-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 18px;
+  border-right: 1px solid var(--cv-border);
+}
+
+.pm-profile-icon {
+  flex: 0 0 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9rem;
+  color: var(--cv-ink);
+  background: var(--cv-cyan);
+}
+
+.pm-profile-name {
+  font-size: 1.15rem;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.pm-profile-track {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.pm-info-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(60, 199, 224, 0.1);
+  border: 1px solid var(--cv-border);
+}
+
+.pm-info-box > i {
+  font-size: 1.8rem;
+  color: var(--cv-amber);
+}
+
+/*--------------------------------------------------------------
+  Task 4 – XP progress bar
+--------------------------------------------------------------*/
+.pm-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pm-progress-header h4 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.pm-progress-header span {
+  font-weight: 600;
+  color: var(--cv-amber);
+}
+
+/* grey track = remaining part */
+.pm-progress-track {
+  height: 22px;
+  border-radius: 50px;
+  background: #0b171d;
+  border: 1px solid rgba(211, 224, 230, 0.2);
+  overflow: hidden;
+}
+
+/* coloured fill = completed part (its width is the progress value) */
+.pm-progress-fill {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--cv-cyan), var(--pm-completed));
+  box-shadow: 0 0 12px rgba(60, 199, 224, 0.6);
+  transition: width 0.6s ease;
+}
+
+/* Level and rank table shown as 4 small boxes (Flexbox) */
+.pm-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+.pm-levels li {
+  flex: 1 1 150px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #9fb4bf;
+  border: 1px dashed rgba(211, 224, 230, 0.2);
+}
+
+.pm-levels li span {
+  display: block;
+  font-size: 0.8rem;
+}
+
+.pm-levels li.pm-level-current {
+  color: var(--cv-ink);
+  background: var(--cv-amber);
+  border: 1px solid var(--cv-amber);
+}
+
+/*--------------------------------------------------------------
+  Task 5 – Statistics area (Flexbox)
+--------------------------------------------------------------*/
+.pm-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+}
+
+.pm-stats-title {
+  margin: 0;
+  padding-right: 30px;
+  border-right: 1px solid var(--cv-border);
+  font-size: 1.4rem;
+}
+
+.pm-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pm-stat > i {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--cv-cyan);
+  background: rgba(60, 199, 224, 0.12);
+}
+
+/*--------------------------------------------------------------
+  Task 2 – Skill Kanban board (CSS Grid with 3 columns)
+--------------------------------------------------------------*/
+.pm-board-heading {
+  margin: 40px 0 18px;
+}
+
+.pm-board-heading h3 {
+  margin-bottom: 6px;
+}
+
+.pm-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.pm-column {
+  background: #12212a;
+  border: 1px solid var(--cv-border);
+  border-top: 5px solid var(--pm-col-color);   /* colour of the category */
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 220px;
+}
+
+.pm-column-planned   { --pm-col-color: var(--pm-planned); }
+.pm-column-progress  { --pm-col-color: var(--pm-progress); }
+.pm-column-completed { --pm-col-color: var(--pm-completed); }
+
+.pm-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.pm-column-header h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--pm-col-color);
+}
+
+.pm-count {
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  color: #d3e0e6;
+  background: rgba(211, 224, 230, 0.1);
+}
+
+.pm-column-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* One skill card */
+.pm-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--cv-card);
+  border: 1px solid rgba(211, 224, 230, 0.12);
+  border-left: 4px solid var(--pm-col-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pm-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+}
+
+.pm-card > i {
+  font-size: 1.5rem;
+  color: var(--pm-col-color);
+}
+
+.pm-card-text {
+  flex: 1;              /* takes the free space, pushes XP to the right */
+  min-width: 0;
+}
+
+.pm-card-name {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  text-transform: none;  /* cancel the uppercase h5 style from Lab 9 */
+  letter-spacing: 0;
+  color: #ffffff;
+}
+
+.pm-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 20px;
+  color: var(--cv-ink);
+}
+
+.pm-badge-planned   { background: var(--pm-planned); }
+.pm-badge-progress  { background: var(--pm-progress); }
+.pm-badge-completed { background: var(--pm-completed); }
+
+.pm-xp {
+  font-family: var(--cv-heading-font);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: var(--cv-amber);
+}
+
+/* Task 6 – responsive: the module never overflows the page */
+@media (max-width: 991px) {
+  .pm-summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pm-profile {
+    grid-column: 1 / -1;          /* profile takes the full first row */
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .pm-board {
+    grid-template-columns: 1fr;   /* one column on tablets and phones */
+  }
+}
+
+@media (max-width: 576px) {
+  .pm-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .pm-stats-title {
+    border-right: none;
+    padding-right: 0;
+    width: 100%;
+  }
+}
+
+/*==============================================================
+  LAB 10 COMPLEMENTARY TASK 1 – Animated gradient background
+  in the Services section
+==============================================================*/
+.services.section {
+  background: linear-gradient(-45deg, #101a20, #0f3442, #2a1f3d, #3a2a12);
+  background-size: 400% 400%;                 /* bigger than the section */
+  animation: cv-gradient-move 18s ease infinite;
+}
+
+/* moving the background-position makes the colours flow */
+@keyframes cv-gradient-move {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/*==============================================================
+  LAB 10 COMPLEMENTARY TASK 2 – Animated CSS shapes
+  in the About section
+==============================================================*/
+.about.section {
+  position: relative;            /* shapes are positioned inside it */
+}
+
+.about.section > .container {
+  position: relative;
+  z-index: 1;                    /* content stays above the shapes */
+}
+
+.about-shapes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;          /* shapes can never block clicks */
+}
+
+.shape {
+  position: absolute;
+  display: block;
+}
+
+/* Shape 1: circle – floats up and down */
+.shape-circle {
+  width: 90px;
+  height: 90px;
+  top: 40px;
+  left: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--cv-cyan), #1387c1);
+  opacity: 0.55;
+  animation: cv-float 6s ease-in-out infinite;
+}
+
+/* Shape 2: triangle – made only with borders, rotates */
+.shape-triangle {
+  width: 0;
+  height: 0;
+  top: 70px;
+  right: 6%;
+  border-left: 45px solid transparent;
+  border-right: 45px solid transparent;
+  border-bottom: 78px solid var(--cv-amber);
+  opacity: 0.6;
+  animation: cv-rotate 12s linear infinite;
+}
+
+/* Shape 3: square – scales (pulses) */
+.shape-square {
+  width: 60px;
+  height: 60px;
+  bottom: 40px;
+  left: 45%;
+  border-radius: 12px;
+  background: #a78bfa;
+  opacity: 0.45;
+  animation: cv-pulse 4s ease-in-out infinite;
+}
+
+/* Shape 4: ring – a circle with only a border, rotates and floats */
+.shape-ring {
+  width: 120px;
+  height: 120px;
+  bottom: 30px;
+  right: 3%;
+  border-radius: 50%;
+  border: 10px dashed var(--pm-completed);
+  opacity: 0.4;
+  animation: cv-rotate 20s linear infinite reverse;
+}
+
+@keyframes cv-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-30px); }
+}
+
+@keyframes cv-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes cv-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.4) rotate(45deg); }
+}
+
+/* Accessibility: stop animations for users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .services.section,
+  .shape {
+    animation: none;
+  }
+}
