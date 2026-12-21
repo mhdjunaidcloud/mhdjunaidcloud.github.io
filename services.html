@@ -28,6 +28,9 @@
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
 
+  <!-- Lab 9: Custom CSS File (loaded after main.css so it overrides the template) -->
+  <link href="assets/css/custom.css" rel="stylesheet">
+
   <!-- =======================================================
   * Template Name: FolioOne
   * Template URL: https://bootstrapmade.com/folioone-bootstrap-portfolio-website-template/
@@ -143,7 +146,7 @@
             <h3 class="mb-3">Example Service Overview</h3>
             <p>This table presents example student portfolio services and estimated prices for demonstration.</p>
             <div class="table-responsive">
-              <table class="table table-bordered table-striped align-middle">
+              <table class="table table-bordered align-middle service-table">
                 <thead>
                   <tr>
                     <th scope="col">Service</th>
@@ -176,7 +179,7 @@
         <div class="row mt-4" data-aos="fade-up">
           <div class="col-md-4">
             <h3>Technical Skills</h3>
-            <ul>
+            <ul class="cv-list">
               <li>Python programming</li>
               <li>C++ programming</li>
               <li>MATLAB visualisation</li>
@@ -185,7 +188,7 @@
           </div>
           <div class="col-md-4">
             <h3>Development Process</h3>
-            <ol>
+            <ol class="cv-steps">
               <li>Understand the requirements</li>
               <li>Plan the solution</li>
               <li>Write and test the code</li>
@@ -194,7 +197,7 @@
           </div>
           <div class="col-md-4">
             <h3>Areas of Interest</h3>
-            <ul>
+            <ul class="cv-list">
               <li>Artificial Intelligence
                 <ul>
                   <li>Machine learning fundamentals</li>

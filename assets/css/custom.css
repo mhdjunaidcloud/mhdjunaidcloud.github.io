@@ -1,0 +1,516 @@
+/*==============================================================
+  custom.css – Laboratory Work 9: Creating and Using CSS Styles
+  Author: Muhammed Junaid Naranghal Mohammedkutty
+
+  This file is linked AFTER main.css in every HTML page, so the
+  rules here override the template styles (same or higher
+  specificity + later in the cascade = this rule wins).
+  main.css itself is NOT changed.
+==============================================================*/
+
+/* New Google Fonts used by this stylesheet (Task 2a) */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap");
+
+/*--------------------------------------------------------------
+  Custom variables (my own colour palette and fonts)
+--------------------------------------------------------------*/
+:root {
+  --cv-body-font: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --cv-heading-font: "Montserrat", "Segoe UI", Arial, sans-serif;
+
+  --cv-cyan: #3cc7e0;        /* bright accent – readable on the dark background */
+  --cv-amber: #ffb547;       /* second accent for hover states and headings */
+  --cv-ink: #071419;         /* very dark text used on light buttons */
+  --cv-text: #d3e0e6;        /* paragraph text colour (high contrast) */
+  --cv-card: #16252e;        /* background of content blocks */
+  --cv-border: rgba(60, 199, 224, 0.25);
+  --cv-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  /* Task 2a: replace the template's font variables (Roboto / Raleway)
+     so every template rule that uses them now gets my new fonts */
+  --default-font: var(--cv-body-font);
+  --heading-font: var(--cv-heading-font);
+}
+
+/*==============================================================
+  TASK 2 – Typography
+==============================================================*/
+
+/* 2a. New font family for the whole website */
+body {
+  font-family: var(--cv-body-font);
+  font-size: 1.0625rem;
+}
+
+/* 2b. Heading styles h1–h6: new font, weight, sizes and colours */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--cv-heading-font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 2.25rem;
+}
+
+h3 {
+  font-size: 1.6rem;
+  color: var(--cv-cyan);
+}
+
+h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h5 {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h6 {
+  font-size: 0.95rem;
+  color: var(--cv-amber);
+}
+
+/* Section titles (Home, About, Resume ... big page headings) */
+.section-title h2 {
+  font-family: var(--cv-heading-font);
+  font-size: 3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: inline-block;
+  padding-bottom: 0.6rem;
+  border-bottom: 4px solid var(--cv-amber);
+}
+
+/* Home page main heading */
+.hero .hero-content h1 {
+  font-family: var(--cv-heading-font);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero .hero-content h1 .highlight {
+  color: var(--cv-amber);
+}
+
+/* 2c. Paragraph styles */
+p {
+  color: var(--cv-text);
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+  letter-spacing: 0.01em;
+}
+
+/*==============================================================
+  TASK 3 – Buttons and links
+==============================================================*/
+
+/* 3a. Buttons: all buttons share one new look
+   (rounded rectangle, gradient, uppercase text, shadow) */
+.btn,
+.hero .hero-actions .btn,
+.about .intro-content .cta-group .btn-ghost,
+.portfolio .btn-primary {
+  font-family: var(--cv-heading-font);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 13px 28px;
+  border-radius: 10px;
+  border: 2px solid var(--cv-cyan);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+/* Filled button (main action) */
+.hero .hero-actions .btn.btn-primary,
+.portfolio .btn-primary,
+.about .intro-content .cta-group .btn-ghost {
+  color: var(--cv-ink);
+  background: linear-gradient(135deg, var(--cv-cyan), #7fe3f2);
+  border-color: var(--cv-cyan);
+  box-shadow: 0 6px 18px rgba(60, 199, 224, 0.35);
+}
+
+/* Outline button (second action) */
+.hero .hero-actions .btn.btn-outline {
+  color: var(--cv-cyan);
+  background: transparent;
+  border-color: var(--cv-cyan);
+}
+
+/* :hover – button turns amber and lifts up */
+.hero .hero-actions .btn.btn-primary:hover,
+.hero .hero-actions .btn.btn-outline:hover,
+.portfolio .btn-primary:hover,
+.about .intro-content .cta-group .btn-ghost:hover {
+  color: var(--cv-ink);
+  background: var(--cv-amber);
+  border-color: var(--cv-amber);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(255, 181, 71, 0.4);
+}
+
+/* :active – button is "pressed" (moves down, smaller shadow) */
+.hero .hero-actions .btn.btn-primary:active,
+.hero .hero-actions .btn.btn-outline:active,
+.portfolio .btn-primary:active,
+.about .intro-content .cta-group .btn-ghost:active {
+  color: #ffffff;
+  background: #d98a12;
+  border-color: #d98a12;
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* 3b. Links inside the page content and footer */
+.main p a,
+.main small a,
+.footer .credits a,
+.about .intro-content .cta-group .link-underline {
+  color: var(--cv-cyan);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(60, 199, 224, 0.45);
+}
+
+.main p a:hover,
+.main small a:hover,
+.footer .credits a:hover,
+.about .intro-content .cta-group .link-underline:hover {
+  color: var(--cv-amber);
+  text-decoration-color: var(--cv-amber);
+}
+
+.main p a:active,
+.main small a:active,
+.footer .credits a:active,
+.about .intro-content .cta-group .link-underline:active {
+  color: #ffffff;
+}
+
+/* the template draws an extra animated line under this link – hide it,
+   the underline above replaces it */
+.about .intro-content .cta-group .link-underline::after {
+  display: none;
+}
+
+/*==============================================================
+  TASK 4 – Spacing (margin / padding) and content blocks
+  in the About, Resume and Portfolio sections
+==============================================================*/
+
+/* ---------- About section ---------- */
+.about.section,
+.skills.section {
+  padding: 90px 0 70px;          /* template: 60px 0 */
+}
+
+.about .intro-content {
+  padding: 40px 36px;
+  margin-right: 10px;
+  background: var(--cv-card);
+  border: 1px solid var(--cv-border);
+  border-left: 6px solid var(--cv-cyan);
+  border-radius: 18px;
+  box-shadow: var(--cv-shadow);
+}
+
+.about .intro-content .headline {
+  margin: 14px 0 22px;
+}
+
+.about .profile-figure .profile-photo {
+  padding: 12px;
+  border: 2px solid var(--cv-border);
+  border-radius: 24px;
+  box-shadow: var(--cv-shadow);
+}
+
+.skills .skill-box {
+  padding: 28px 24px;
+  margin-bottom: 10px;
+  background: var(--cv-card);
+  border: 1px solid var(--cv-border);
+  border-top: 4px solid var(--cv-amber);
+  border-radius: 16px;
+  box-shadow: var(--cv-shadow);
+}
+
+/* ---------- Resume section ---------- */
+.resume.section {
+  padding: 90px 0 60px;
+}
+
+.resume .resume-item {
+  padding: 32px 30px 12px;
+  margin-bottom: 40px;
+  background: var(--cv-card);
+  border: 1px solid var(--cv-border);
+  border-radius: 18px;
+  box-shadow: var(--cv-shadow);
+}
+
+.resume .resume-item .resume-content {
+  padding-left: 1.75rem;
+}
+
+.resume .resume-item article {
+  margin-bottom: 2rem;
+}
+
+/* ---------- Portfolio section ---------- */
+.portfolio.section {
+  padding: 90px 0 70px;
+}
+
+.portfolio .portfolio-filters {
+  margin-bottom: 45px;
+}
+
+.portfolio .portfolio-card {
+  margin-bottom: 20px;
+  border: 1px solid var(--cv-border);
+  border-radius: 18px;
+  box-shadow: var(--cv-shadow);
+}
+
+.portfolio .portfolio-card:hover {
+  border-color: var(--cv-amber);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+.portfolio .portfolio-card .portfolio-info {
+  padding: 24px 26px 26px;
+}
+
+/*==============================================================
+  TASK 5 – Two other components (appearance only)
+  Component 1: navigation bar (header)
+  Component 2: "back to top" button
+==============================================================*/
+
+/* Component 1 – Navigation bar */
+.header {
+  background-color: rgba(7, 20, 25, 0.92);              /* 1. background */
+  border-bottom: 2px solid var(--cv-cyan);               /* 2. border */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);            /* 3. shadow */
+  padding: 10px 0;                                       /* 4. spacing */
+}
+
+@media (min-width: 1200px) {
+  .navmenu a,
+  .navmenu a:focus {
+    font-family: var(--cv-heading-font);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+
+  .navmenu > ul > li {
+    padding: 10px 6px;
+  }
+
+  /* hide the template's thin line under the link */
+  .navmenu > ul > li > a:before {
+    display: none;
+  }
+
+  /* current page / hover: filled pill instead of a coloured line */
+  .navmenu li:hover > a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--cv-ink);
+    background-color: var(--cv-cyan);
+  }
+}
+
+/* Component 2 – Back to top button */
+.scroll-top {
+  width: 50px;                                           /* 1. size */
+  height: 50px;
+  border-radius: 14px;                                   /* 2. shape (rounded square) */
+  background: linear-gradient(135deg, var(--cv-amber), #ff8a3d); /* 3. background */
+  border: 2px solid #ffffff;                             /* 4. border */
+  box-shadow: 0 8px 20px rgba(255, 138, 61, 0.45);       /* 5. shadow */
+}
+
+.scroll-top i {
+  color: var(--cv-ink);
+  font-size: 28px;
+}
+
+.scroll-top:hover {
+  background: var(--cv-cyan);
+}
+
+/*==============================================================
+  COMPLEMENTARY TASK – Lists and table from Laboratory Work 8
+  (services.html)
+==============================================================*/
+
+/* 1a. Unordered list – custom marker made with the ::before pseudo-element */
+.cv-list {
+  list-style: none;                 /* remove the normal bullet */
+  padding-left: 0;
+}
+
+.cv-list > li {
+  position: relative;
+  padding: 8px 0 8px 32px;
+  border-bottom: 1px dashed rgba(211, 224, 230, 0.15);
+}
+
+.cv-list > li::before {
+  content: "\25B8";                 /* ▸ small triangle */
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  color: var(--cv-cyan);
+  font-size: 1.2rem;
+}
+
+/* 1a. Ordered list – numbers made with a CSS counter */
+.cv-steps {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step;              /* create a counter called "step" */
+}
+
+.cv-steps > li {
+  position: relative;
+  counter-increment: step;          /* +1 for every list item */
+  padding: 10px 0 10px 52px;
+  margin-bottom: 10px;
+}
+
+.cv-steps > li::before {
+  content: counter(step);           /* show the counter value */
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 50%;
+  font-family: var(--cv-heading-font);
+  font-weight: 700;
+  color: var(--cv-ink);
+  background: var(--cv-cyan);
+}
+
+/* 1b. Nested list – different style from the main list */
+.cv-list ul {
+  list-style: none;
+  margin: 8px 0 4px;
+  padding: 6px 0 6px 16px;
+  border-left: 3px solid var(--cv-amber);
+  background: rgba(255, 181, 71, 0.07);
+  border-radius: 0 8px 8px 0;
+}
+
+.cv-list ul li {
+  position: relative;
+  padding: 3px 0 3px 18px;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #f3dcb6;
+}
+
+.cv-list ul li::before {
+  content: "\2013";                 /* – en dash */
+  position: absolute;
+  left: 0;
+  color: var(--cv-amber);
+}
+
+/* 2. Table style */
+.service-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--cv-border);
+  border-radius: 14px;
+  box-shadow: var(--cv-shadow);
+}
+
+/* Bootstrap paints cells with an inset box-shadow – turn it off
+   so that my own background colours below are visible */
+.service-table > :not(caption) > * > * {
+  box-shadow: none;
+  border-color: rgba(60, 199, 224, 0.15);
+}
+
+/* 2c. Same padding in every cell and centred content */
+.service-table th,
+.service-table td {
+  padding: 14px 18px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* 2a. Header row – different from the data cells */
+.service-table thead th {
+  background: var(--cv-cyan);
+  color: var(--cv-ink);
+  font-family: var(--cv-heading-font);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* 2b. Zebra rows (alternating colours) */
+.service-table tbody tr:nth-child(odd) td {
+  background-color: #132129;
+  color: var(--cv-text);
+}
+
+.service-table tbody tr:nth-child(even) td {
+  background-color: #20394a;
+  color: var(--cv-text);
+}
+
+/* 2b. :hover effect on rows */
+.service-table tbody tr:hover td {
+  background-color: rgba(255, 181, 71, 0.2);
+  color: #ffffff;
+}
+
+/*--------------------------------------------------------------
+  Small screens – keep the layout neat on phones
+--------------------------------------------------------------*/
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .section-title h2 {
+    font-size: 2.1rem;
+  }
+
+  .about .intro-content,
+  .resume .resume-item {
+    padding: 26px 20px;
+  }
+}

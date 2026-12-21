@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="Digital Content Strategy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b22"/><stop offset="1" stop-color="#16303c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1080" cy="120" r="220" fill="#3cc7e0" opacity="0.06"/>
+  <circle cx="120" cy="720" r="180" fill="#ffb547" opacity="0.06"/>
+  <rect x="230" y="110" width="740" height="500" rx="22" fill="#071419" stroke="#3cc7e0" stroke-opacity="0.5" stroke-width="3"/>
+  <rect x="230" y="110" width="740" height="80" rx="22" fill="#3cc7e0"/><rect x="230" y="170" width="740" height="20" fill="#3cc7e0"/>
+  <text x="600" y="165" text-anchor="middle" font-family="Segoe UI, Arial" font-size="36" font-weight="700" fill="#071419">Content Plan</text>
+  <text x="320" y="235" text-anchor="middle" font-family="Segoe UI, Arial" font-size="26" fill="#d3e0e6">Mon</text>
+  <rect x="265" y="260" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="283" y="288" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="283" y="312" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+  <rect x="265" y="372" width="110" height="92" rx="12" fill="#132a35" opacity="1"/>
+  <rect x="265" y="484" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="283" y="512" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="283" y="536" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+  <text x="460" y="235" text-anchor="middle" font-family="Segoe UI, Arial" font-size="26" fill="#d3e0e6">Tue</text>
+  <rect x="405" y="260" width="110" height="92" rx="12" fill="#132a35" opacity="1"/>
+  <rect x="405" y="372" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="423" y="400" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="423" y="424" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+  <rect x="405" y="484" width="110" height="92" rx="12" fill="#132a35" opacity="1"/>
+  <text x="600" y="235" text-anchor="middle" font-family="Segoe UI, Arial" font-size="26" fill="#d3e0e6">Wed</text>
+  <rect x="545" y="260" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="563" y="288" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="563" y="312" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+  <rect x="545" y="372" width="110" height="92" rx="12" fill="#132a35" opacity="1"/>
+  <rect x="545" y="484" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="563" y="512" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="563" y="536" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+  <text x="740" y="235" text-anchor="middle" font-family="Segoe UI, Arial" font-size="26" fill="#d3e0e6">Thu</text>
+  <rect x="685" y="260" width="110" height="92" rx="12" fill="#132a35" opacity="1"/>
+  <rect x="685" y="372" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="703" y="400" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="703" y="424" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+  <rect x="685" y="484" width="110" height="92" rx="12" fill="#132a35" opacity="1"/>
+  <text x="880" y="235" text-anchor="middle" font-family="Segoe UI, Arial" font-size="26" fill="#d3e0e6">Fri</text>
+  <rect x="825" y="260" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="843" y="288" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="843" y="312" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+  <rect x="825" y="372" width="110" height="92" rx="12" fill="#132a35" opacity="1"/>
+  <rect x="825" y="484" width="110" height="92" rx="12" fill="#ffb547" opacity="0.85"/>
+  <rect x="843" y="512" width="74" height="10" rx="5" fill="#071419" opacity="0.6"/><rect x="843" y="536" width="50" height="10" rx="5" fill="#071419" opacity="0.4"/>
+
+  <text x="600" y="705" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Digital Content Strategy</text>
+  <text x="600" y="755" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#3cc7e0">Planning posts and audience engagement</text>
+</svg>

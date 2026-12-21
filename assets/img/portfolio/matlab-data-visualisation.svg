@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="MATLAB Data Visualisation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1b22"/><stop offset="1" stop-color="#16303c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1080" cy="120" r="220" fill="#3cc7e0" opacity="0.06"/>
+  <circle cx="120" cy="720" r="180" fill="#ffb547" opacity="0.06"/>
+  <line x1="220" y1="580" x2="980" y2="580" stroke="#d3e0e6" stroke-width="4"/>
+  <line x1="220" y1="580" x2="220" y2="130" stroke="#d3e0e6" stroke-width="4"/>
+  <rect x="270" y="400" width="70" height="180" rx="8" fill="#3cc7e0" opacity="0.85"/>
+  <rect x="388" y="320" width="70" height="260" rx="8" fill="#3cc7e0" opacity="0.85"/>
+  <rect x="506" y="360" width="70" height="220" rx="8" fill="#3cc7e0" opacity="0.85"/>
+  <rect x="624" y="240" width="70" height="340" rx="8" fill="#3cc7e0" opacity="0.85"/>
+  <rect x="742" y="280" width="70" height="300" rx="8" fill="#3cc7e0" opacity="0.85"/>
+  <rect x="860" y="180" width="70" height="400" rx="8" fill="#3cc7e0" opacity="0.85"/>
+  <polyline points="305,360 423,280 541,320 659,200 777,240 895,140" fill="none" stroke="#ffb547" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="305" cy="360" r="10" fill="#ffb547"/>
+  <circle cx="423" cy="280" r="10" fill="#ffb547"/>
+  <circle cx="541" cy="320" r="10" fill="#ffb547"/>
+  <circle cx="659" cy="200" r="10" fill="#ffb547"/>
+  <circle cx="777" cy="240" r="10" fill="#ffb547"/>
+  <circle cx="895" cy="140" r="10" fill="#ffb547"/>
+  <line x1="220" y1="480" x2="980" y2="480" stroke="#d3e0e6" stroke-opacity="0.12" stroke-width="2"/>
+  <line x1="220" y1="380" x2="980" y2="380" stroke="#d3e0e6" stroke-opacity="0.12" stroke-width="2"/>
+  <line x1="220" y1="280" x2="980" y2="280" stroke="#d3e0e6" stroke-opacity="0.12" stroke-width="2"/>
+  <line x1="220" y1="180" x2="980" y2="180" stroke="#d3e0e6" stroke-opacity="0.12" stroke-width="2"/>
+
+  <text x="600" y="705" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">MATLAB Data Visualisation</text>
+  <text x="600" y="755" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#3cc7e0">Charts from computational tasks</text>
+</svg>
